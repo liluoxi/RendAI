@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "AI \u6d4f\u89c8\u5668\u63d2\u4ef6 Demo",
+  "version": "0.1.0",
+  "description": "\u8bfb\u53d6\u540e\u7aef\u9875\u9762\u534f\u8bae\uff0c\u5e76\u901a\u8fc7\u5927\u6a21\u578b\u751f\u6210\u53d7\u9650\u524d\u7aef\u4ee3\u7801\u6765\u6e32\u67d3\u9875\u9762\u3002",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://localhost:8080/*", "https://api.deepseek.com/*", "https://api.openai.com/*", "https://cdn.jucode.top/*"],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:8080/*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["sandbox/index.html", "assets/sandbox.js", "assets/modulepreload-polyfill.js"],
+      "matches": ["http://localhost:8080/*"]
+    }
+  ],
+  "sandbox": {
+    "pages": ["sandbox/index.html"]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.deepseek.com https://api.openai.com https://cdn.jucode.top https://dashscope.aliyuncs.com http://localhost:8080;",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups; script-src 'self' 'unsafe-eval'; child-src 'self';"
+  },
+  "action": {
+    "default_title": "AI \u6d4f\u89c8\u5668\u63d2\u4ef6 Demo"
+  },
+  "options_page": "options/index.html"
+}
+

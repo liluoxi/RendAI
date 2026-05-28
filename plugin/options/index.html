@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 浏览器插件设置</title>
+  </head>
+  <body>
+    <main class="options">
+      <header>
+        <h1>AI 浏览器插件设置</h1>
+        <p>配置大模型提供方，用于在插件侧生成受限前端代码。</p>
+      </header>
+
+      <section class="panel">
+        <h2>启用模型</h2>
+        <label class="field">
+          <span>当前使用</span>
+          <select id="provider">
+            <option value="deepseek">DeepSeek</option>
+            <option value="openai">OpenAI</option>
+            <option value="qwen">千问</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>DeepSeek 设置</h2>
+        <label class="field">
+          <span>DeepSeek API Key</span>
+          <input id="deepseekApiKey" type="password" autocomplete="off" placeholder="sk-..." />
+        </label>
+
+        <label class="field">
+          <span>DeepSeek 模型</span>
+          <input id="deepseekModel" type="text" value="deepseek-v4-flash" />
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>OpenAI 设置</h2>
+        <label class="field">
+          <span>请求地址</span>
+          <input id="openaiEndpoint" type="text" value="https://api.openai.com/v1/chat/completions" />
+          <small class="hint">可填写 https://api.openai.com/v1 或完整的 /v1/chat/completions，中转地址同样支持。</small>
+        </label>
+
+        <label class="field">
+          <span>OpenAI API Key</span>
+          <input id="openaiApiKey" type="password" autocomplete="off" placeholder="sk-..." />
+        </label>
+
+        <label class="field">
+          <span>OpenAI 模型</span>
+          <input id="openaiModel" type="text" value="gpt-4o-mini" placeholder="例如 gpt-4o-mini" />
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>千问设置</h2>
+        <label class="field">
+          <span>请求地址</span>
+          <input id="qwenEndpoint" type="text" value="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" />
+          <small class="hint">使用 DashScope OpenAI 兼容模式，可填写 /compatible-mode/v1 或完整的 /chat/completions。</small>
+        </label>
+
+        <label class="field">
+          <span>千问 API Key</span>
+          <input id="qwenApiKey" type="password" autocomplete="off" placeholder="sk-..." />
+        </label>
+
+        <label class="field">
+          <span>千问模型</span>
+          <input id="qwenModel" type="text" value="qwen-plus" placeholder="例如 qwen-plus" />
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="save" type="button">保存</button>
+        <button id="clearCache" type="button">清空生成缓存</button>
+      </div>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script type="module" src="/src/options/options.ts"></script>
+  </body>
+</html>
